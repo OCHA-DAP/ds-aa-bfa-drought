@@ -3,6 +3,7 @@
 Layout under pa-aa-bfa-drought/:
   raw/iri_maproom/        Maproom export (fetch_maproom.py)
   raw/iri_partner/        IRI's candidate table as shared with us (not public)
+  raw/codab/              COD-AB boundary zips, 2020 and current (not pulled here; only area_map.py reads them)
   processed/iri_review/   outputs of backtest / skill / compare / checks / overall, AOI weights, SEAS5 + ERA5 pulls
   processed/obs_review/   outputs of scripts/obs_review/
 
