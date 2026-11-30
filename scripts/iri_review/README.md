@@ -48,4 +48,4 @@ July–September over the area from the 0.5° cubes of ds-precip-intercomparison
 2026 read from the CHC monthly COGs.
 
 The area average is the area-weighted mean of the six 2026 regions (`cod/aoi_region_areas.csv`,
-COD-AB March 2026). Their outline matches the four former regions exactly.
+COD-AB version 03 as served by IRI's Maproom). Their outline matches the four former regions exactly.

@@ -73,7 +73,7 @@ def main(obs_csv: str) -> None:
         s = g.set_index("year")["pnep"]
         lev[f"IRI {v} {im} P(below p{prop['severity']}) %"] = {k: round(float(s.loc[a:b].mean()), 1) for k, (a, b) in per.items()}
     out["levels_by_period"] = lev
-    # observed frequency of the same event the forecast is about: JAS below its 35th percentile (1991-2020 base)
+    # observed frequency of the same event the forecast is about: JAS below the proposal's percentile (1991-2020 base)
     p35 = chirps.loc[1991:2020].quantile(prop["severity"] / 100)
     out["obs_below_pctl_by_period"] = {k: {"n_below": int((chirps.loc[a:b] < p35).sum()), "n": int(chirps.loc[a:b].size)}
                                        for k, (a, b) in per.items()}
