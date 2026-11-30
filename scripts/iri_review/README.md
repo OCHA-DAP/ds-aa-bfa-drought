@@ -36,6 +36,7 @@ From `scripts/iri_review/`, with `BFA_DATA_DIR` set and
 | `compare.py` | IRI and SEAS5 through the same rule at ~1-in-6 years |
 | `checks.py <obs_by_year.csv>` | national vs area, forecast level by period, chance probabilities, 2025-framework years |
 | `overall.py <obs_by_year.csv>` | forecast OR observational trigger, 2003–2025 |
+| `area_map.py <2020 adm2.shp> <current admin2.shp>` | province and region shapes for the page's two area maps (2020 and current COD-AB; both zips are on the dev blob under `pa-aa-bfa-drought/raw/codab/` and are not pulled by `blob_data.py`); links the two by position |
 
 `compare.py` and `checks.py` also read `iri_review/chirps_aoi_jas.json`: CHIRPS v2/v3 and ERA5
 July–September over the area from the 0.5° cubes of ds-precip-intercomparison, with September
