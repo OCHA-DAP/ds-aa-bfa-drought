@@ -85,7 +85,7 @@ def main(obs_csv: str) -> None:
         "IRI 40%, 2 of 4, prior": next(o for o in cmp["systems"]["IRI (Mar 2026 config)"] if o["rule"] == "2 of 4 months" and o["severity"] == 40)["activations"],
         "SEAS5 30%, 2 of 4, prior": next(o for o in cmp["systems"]["SEAS5"] if o["rule"] == "2 of 4 months" and o["severity"] == 30)["activations"],
         "SEAS5 2025 framework (published, full-record)": cfg["old_setup_2025_published_years"],
-        "ASAP level 1+ in 14+ of 17": [int(y) for y in obs.index[obs["O1_asap_L1_d21-26_ge14_activated"] == 1]],
+        "ASAP level 3+": [int(y) for y in obs.index[obs["ASAP_main_activated"] == 1]],  # count set in obs_by_year.py
         "Temperature +0.5 C in 3+ of 17": [int(y) for y in obs.index[obs["O3_temp_d19-26_+0.5C_ge3_activated"] == 1]],
     }
     ch = {}

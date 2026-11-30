@@ -5,12 +5,14 @@ Window 2003-2025 (23 seasons): the forecast backtests need 10 earlier seasons (I
 trigger releases the full envelope), so effective RP = overall RP.
 
 Inputs: $BFA_DATA_DIR/iri_review/{backtest,compare}.json and the observational per-season table
-written by scripts/obs_review/obs_by_year.py (path as the first argument).
+written by scripts/obs_review/obs_by_year.py (path as the first argument; asap_l3.json is read from
+the same folder for the number of provinces in the ASAP rule).
 Writes $BFA_DATA_DIR/iri_review/overall.json.
 """
 
 import json
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -48,12 +50,13 @@ def main(obs_csv: str) -> None:
         "SEAS5, same rule type (30%, 2 of 4 months Mar-Jun), thresholds from all earlier seasons":
             years_from_compare(cmp, "SEAS5", "2 of 4 months", 30),
     }
+    asap_k = json.loads((Path(obs_csv).parent / "asap_l3.json").read_text())["rule"]["k"]
     obsopt = {
-        "ASAP any warning (level 1+) in 14+ of 17 provinces, dekads 21–26":
-            "O1_asap_L1_d21-26_ge14_activated",
+        f"ASAP level 3+ in {asap_k}+ of 17 provinces, dekads 21–26":
+            "ASAP_main_activated",
         "Temperature +0.5 °C above trend in 3+ of 17 provinces, 1 Jul–20 Sep":
             "O3_temp_d19-26_+0.5C_ge3_activated",
-        "ASAP level 3 in 8+ provinces, or the temperature rule":
+        "ASAP level 3+ in 8+ of 17 provinces, or the temperature rule":
             "O5_or_asapL3k8_or_tempd19-26_activated",
     }
     n = len(WINDOW)
