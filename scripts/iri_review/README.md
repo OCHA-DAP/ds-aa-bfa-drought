@@ -35,12 +35,17 @@ From `scripts/iri_review/`, with `BFA_DATA_DIR` set and
 | `skill.py` | rank correlation, ROC AUC and hits for IRI and SEAS5 against CHIRPS and ERA5 |
 | `compare.py` | IRI and SEAS5 through the same rule at ~1-in-6 years |
 | `checks.py <obs_by_year.csv>` | national vs area, forecast level by period, chance probabilities, 2025-framework years |
-| `overall.py <obs_by_year.csv>` | forecast OR observational trigger, 2003–2025 |
+| `overall.py <obs_by_year.csv>` | forecast OR observational trigger, 2003–2025 (reads `asap_l3.json` from the same folder) |
 | `area_map.py <2020 adm2.shp> <current admin2.shp>` | province and region shapes for the page's two area maps (2020 and current COD-AB; both zips are on the dev blob under `pa-aa-bfa-drought/raw/codab/` and are not pulled by `blob_data.py`); links the two by position |
+
+The observational table comes from `../obs_review/`: `asap_scan.js`, then `asap_options.py`, then
+`obs_by_year.py` (usage in each file's header). The ASAP rule keeps the 2026 framework's
+condition (level 3 or above, cropland or rangeland, dekads 21–26); the number of provinces required is
+`ASAP_K` in `obs_by_year.py`, which also writes `asap_l3.json` (return period for each number of provinces).
 
 `compare.py` and `checks.py` also read `iri_review/chirps_aoi_jas.json`: CHIRPS v2/v3 and ERA5
 July–September over the area from the 0.5° cubes of ds-precip-intercomparison, with September
 2026 read from the CHC monthly COGs.
 
 The area average is the area-weighted mean of the six 2026 regions (`cod/aoi_region_areas.csv`,
-COD-AB March 2026). Their outline matches the four former regions exactly.
+COD-AB version 03 as served by IRI's Maproom). Their outline matches the four former regions exactly.

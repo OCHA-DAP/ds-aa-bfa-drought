@@ -73,7 +73,7 @@ def main(obs_csv: str) -> None:
         s = g.set_index("year")["pnep"]
         lev[f"IRI {v} {im} P(below p{prop['severity']}) %"] = {k: round(float(s.loc[a:b].mean()), 1) for k, (a, b) in per.items()}
     out["levels_by_period"] = lev
-    # observed frequency of the same event the forecast is about: JAS below its 35th percentile (1991-2020 base)
+    # observed frequency of the same event the forecast is about: JAS below the proposal's percentile (1991-2020 base)
     p35 = chirps.loc[1991:2020].quantile(prop["severity"] / 100)
     out["obs_below_pctl_by_period"] = {k: {"n_below": int((chirps.loc[a:b] < p35).sum()), "n": int(chirps.loc[a:b].size)}
                                        for k, (a, b) in per.items()}
@@ -85,7 +85,7 @@ def main(obs_csv: str) -> None:
         "IRI 40%, 2 of 4, prior": next(o for o in cmp["systems"]["IRI (Mar 2026 config)"] if o["rule"] == "2 of 4 months" and o["severity"] == 40)["activations"],
         "SEAS5 30%, 2 of 4, prior": next(o for o in cmp["systems"]["SEAS5"] if o["rule"] == "2 of 4 months" and o["severity"] == 30)["activations"],
         "SEAS5 2025 framework (published, full-record)": cfg["old_setup_2025_published_years"],
-        "ASAP level 1+ in 14+ of 17": [int(y) for y in obs.index[obs["O1_asap_L1_d21-26_ge14_activated"] == 1]],
+        "ASAP level 3+": [int(y) for y in obs.index[obs["ASAP_main_activated"] == 1]],  # count set in obs_by_year.py
         "Temperature +0.5 C in 3+ of 17": [int(y) for y in obs.index[obs["O3_temp_d19-26_+0.5C_ge3_activated"] == 1]],
     }
     ch = {}
